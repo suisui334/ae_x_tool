@@ -1,30 +1,23 @@
-# AE X Tool HTML v0.1
+# AE X Tool HTML v2
 
-A〜EのX運用管理ツールを、GitHub Pagesに載せやすい静的HTML版へ移植したものです。
-
-## ファイル構成
-
-- `index.html`
-- `style.css`
-- `app.js`
-- `default_accounts.json`（確認用。アプリ本体は app.js 内の初期値も持っています）
+Python版 v2.2 の操作感に寄せた、静的HTML版です。
+GitHub Pagesに `index.html`, `style.css`, `app.js` を置けば動きます。
 
 ## 使い方
 
-1. GitHub Pagesにこのフォルダの中身を置く
-2. iPhoneやPCのブラウザで `index.html` を開く
-3. 「データ」タブで、Python版 v2.2 のバックアップJSONを貼って読み込む
-4. 以後はブラウザ内の localStorage に保存されます
+1. `index.html` を開く
+2. 「データ」タブで、Python版 v2.2 のバックアップJSONを読み込む
+3. 以後はブラウザの localStorage に保存されます
+4. 定期的に「JSONファイルをダウンロード」でバックアップしてください
 
-## データ移行
+## v2で直したこと
 
-Python版で「データ → バックアップJSON」を作成し、HTML版の「データ → 読み込み」に貼り付けます。
-
-HTML版から別端末へ移す場合も、「データ → バックアップJSONを作る」または「JSONをダウンロード」を使ってください。
+- Python版に近いシンプルなUIへ戻しました
+- タブの文字が読めるよう、黒/青の高コントラスト表示にしました
+- JSON読み込みをテキスト貼り付けだけでなく、ファイル選択から行えるようにしました
+- Python版 v2.2 のバックアップJSON形式（`files` を持つ形式）と、HTML版の状態JSONの両方を読み込めます
 
 ## 注意
 
-- このHTML版はWeb検索をしません。
-- フォロー候補は、ChatGPTへ貼る検索依頼文を作る方式です。
-- Xへの自動投稿・予約投稿は行いません。
-- データはブラウザの localStorage に保存されます。ブラウザのデータ削除で消えるため、定期的にバックアップJSONを保存してください。
+このツールは自動投稿しません。
+ChatGPTに貼る依頼文の生成、ログ保存、予約時刻控え、フォロー候補検索依頼文の作成を行います。
