@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AE X Tool HTML</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>AE X Tool HTML</h1>
+  <p>APIなし・自動投稿なし。A〜EのX運用を、iPhoneでも記録・管理するための静的版です。</p>
+</header>
+
+<nav class="tabs">
+  <button data-tab="quick" class="active">かんたん投稿</button>
+  <button data-tab="schedule">予約時刻</button>
+  <button data-tab="follow">フォロー候補</button>
+  <button data-tab="status">状況</button>
+  <button data-tab="data">データ</button>
+</nav>
+
+<main>
+  <section id="tab-quick" class="tab active">
+    <h2>かんたん投稿</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>今日のおすすめ</h3>
+        <div id="recommendBox"></div>
+        <button id="useRecommended">おすすめを使う</button>
+      </div>
+      <div class="card">
+        <h3>投稿材料</h3>
+        <label>対象アカウント</label>
+        <select id="quickAccount"></select>
+        <label>話題の種</label>
+        <select id="topicSeed"></select>
+        <label>任意メモ</label>
+        <textarea id="quickMemo" rows="3" placeholder="例：雨、連休、積みゲーなど。空でも可。"></textarea>
+        <button id="buildPostPrompt">ChatGPTに貼る依頼文を作る</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>ChatGPTに貼る依頼文</h3>
+      <textarea id="postPrompt" rows="16" readonly></textarea>
+      <button data-copy="postPrompt">コピー</button>
+    </div>
+    <div class="card">
+      <h3>採用・下書き・ボツを保存</h3>
+      <label>状態</label>
+      <select id="saveStatus">
+        <option value="adopted">採用済み</option>
+        <option value="draft">下書き</option>
+        <option value="rejected">ボツ</option>
+      </select>
+      <label>行動</label>
+      <select id="saveAction">
+        <option value="post">通常投稿</option>
+        <option value="rt">RT</option>
+        <option value="quote">引用RT</option>
+        <option value="reply">返信</option>
+        <option value="like">いいね</option>
+      </select>
+      <label>投稿文・メモ</label>
+      <textarea id="saveText" rows="5" placeholder="ChatGPTから返ってきた投稿文やメモを貼る"></textarea>
+      <button id="saveLog">保存</button>
+    </div>
+  </section>
+
+  <section id="tab-schedule" class="tab">
+    <h2>予約時刻</h2>
+    <div class="card">
+      <p>X側の予約投稿に入れるための、自然そうな時刻をランダム提案します。ここでは投稿予約そのものは行いません。</p>
+      <label>対象アカウント</label>
+      <select id="scheduleAccount"></select>
+      <label>候補日</label>
+      <input id="scheduleDate" type="date">
+      <button id="suggestTimes">おすすめ時刻を出す</button>
+      <div id="timeSuggestions" class="chips"></div>
+      <label>控えメモ</label>
+      <textarea id="scheduleText" rows="4" placeholder="予約した投稿文や予定メモ"></textarea>
+      <button id="saveSchedule">予約控えとして保存</button>
+    </div>
+    <div class="card"><h3>予約控え</h3><div id="scheduleList"></div></div>
+  </section>
+
+  <section id="tab-follow" class="tab">
+    <h2>フォロー候補</h2>
+    <div class="card">
+      <p>ツール単体ではWeb検索できません。ここで検索依頼文を作り、ChatGPTに貼って実在確認つき候補を出してもらいます。</p>
+      <label>対象アカウント</label>
+      <select id="followAccount"></select>
+      <label>候補数</label>
+      <input id="followCount" type="number" min="1" max="20" value="10">
+      <label>追加条件</label>
+      <textarea id="followExtra" rows="3" placeholder="例：公式多め／一般アカウントも可／ゲーム寄り、など"></textarea>
+      <button id="buildFollowPrompt">フォロー候補検索依頼文を作る</button>
+      <textarea id="followPrompt" rows="18" readonly></textarea>
+      <button data-copy="followPrompt">コピー</button>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <h3>フォロー済みを登録</h3>
+        <textarea id="followedInput" rows="8" placeholder="1行に1件。@id や URL や 名前 + URL など"></textarea>
+        <button id="addFollowed">登録</button>
+      </div>
+      <div class="card"><h3>フォロー済みリスト</h3><div id="followedList"></div></div>
+    </div>
+  </section>
+
+  <section id="tab-status" class="tab">
+    <h2>状況</h2>
+    <div id="accountCards" class="grid two"></div>
+    <div class="card"><h3>ログ</h3><div id="logList"></div></div>
+  </section>
+
+  <section id="tab-data" class="tab">
+    <h2>データ</h2>
+    <div class="card">
+      <h3>バックアップJSON</h3>
+      <p>このHTML版はブラウザのlocalStorageに保存します。iPhone・PC間の移動は、このJSONを書き出して読み込んでください。</p>
+      <button id="exportData">バックアップJSONを作る</button>
+      <button id="downloadData">JSONをダウンロード</button>
+      <textarea id="backupJson" rows="16"></textarea>
+    </div>
+    <div class="card">
+      <h3>読み込み</h3>
+      <p>ここへバックアップJSONを貼って読み込むと、現在のブラウザ内データを上書きします。</p>
+      <textarea id="importJson" rows="10"></textarea>
+      <button id="importData">読み込む</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>AE X Tool HTML v0.1 / GitHub Pages対応 / データは端末のブラウザ内に保存されます。</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
